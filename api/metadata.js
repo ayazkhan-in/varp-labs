@@ -75,6 +75,12 @@ export default function handler(req, res) {
         .replace(/id="favicon-32" rel="icon" type="image\/png" sizes="32x32" href=".*?"/, 'id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="/wellume-favicon-32.png"')
         .replace(/id="favicon-16" rel="icon" type="image\/png" sizes="16x16" href=".*?"/, 'id="favicon-16" rel="icon" type="image/png" sizes="16x16" href="/wellume-favicon-16.png"')
         .replace(/id="apple-touch" rel="apple-touch-icon" href=".*?"/, 'id="apple-touch" rel="apple-touch-icon" href="/wellume-apple-touch.png"');
+    } else if (urlPath.includes('/sweep')) {
+      html = html
+        .replace(/id="favicon" rel="icon" type="image\/x-icon" href=".*?"/, 'id="favicon" rel="icon" type="image/svg+xml" href="/sweep-favicon.svg"')
+        .replace(/id="favicon-32" rel="icon" type="image\/png" sizes="32x32" href=".*?"/, 'id="favicon-32" rel="icon" type="image/svg+xml" sizes="32x32" href="/sweep-favicon.svg"')
+        .replace(/id="favicon-16" rel="icon" type="image\/png" sizes="16x16" href=".*?"/, 'id="favicon-16" rel="icon" type="image/svg+xml" sizes="16x16" href="/sweep-favicon.svg"')
+        .replace(/id="apple-touch" rel="apple-touch-icon" href=".*?"/, 'id="apple-touch" rel="apple-touch-icon" href="/sweep-favicon.svg"');
     }
 
     res.setHeader('Content-Type', 'text/html');

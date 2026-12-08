@@ -178,7 +178,7 @@ export default function SweepLandingPage({ onBackHome }: SweepLandingPageProps) 
               <div className="flex flex-wrap gap-4" id="download">
                 {/* Google Play Store */}
                 <a 
-                  href="https://play.google.com" 
+                  href="https://play.google.com/store/apps/details?id=com.sweep.screenshotdelete" 
                   target="_blank" 
                   rel="noreferrer"
                   className="bg-slate-900 text-white hover:bg-black px-5 py-2.5 rounded-xl flex items-center gap-3 shadow-lg shadow-slate-900/10 hover:shadow-slate-900/20 active:scale-[0.98] transition-all cursor-pointer border border-white/5"
@@ -257,24 +257,24 @@ export default function SweepLandingPage({ onBackHome }: SweepLandingPageProps) 
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="mt-24 py-12 border-y border-slate-200/60 grid grid-cols-2 lg:grid-cols-4 gap-8"
+          className="mt-24 py-12 border-y border-slate-200/60"
         >
-          {[
-            { value: '1.2M GB', label: 'storage reclaimed', desc: 'across all active devices' },
-            { value: '50M+', label: 'screenshots swept', desc: 'safely categorised & deleted' },
-            { value: '92%', label: 'user rating', desc: 'based on app store feedback' },
-            { value: '8k', label: 'active daily users', desc: 'trusting automated cleanup' }
-          ].map((stat, i) => (
-            <motion.div 
-              key={i} 
-              variants={itemVariants} 
-              className="space-y-1.5 p-2"
-            >
-              <p className="font-display text-3xl md:text-4xl font-bold text-blue-600 tracking-tight">{stat.value}</p>
-              <p className="font-mono text-[10px] text-slate-500 uppercase tracking-widest font-semibold">{stat.label}</p>
-              <p className="text-slate-400 text-xs">{stat.desc}</p>
-            </motion.div>
-          ))}
+          <div className="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-8 text-center">
+            {[
+              { value: '80k+', label: 'screenshots detected', desc: 'identified across user devices' },
+              { value: '40k+', label: 'cleaned', desc: 'screenshots safely deleted' }
+            ].map((stat, i) => (
+              <motion.div 
+                key={i} 
+                variants={itemVariants} 
+                className="space-y-1.5 p-2"
+              >
+                <p className="font-display text-3xl md:text-4xl font-bold text-blue-600 tracking-tight">{stat.value}</p>
+                <p className="font-mono text-[10px] text-slate-500 uppercase tracking-widest font-semibold">{stat.label}</p>
+                <p className="text-slate-400 text-xs">{stat.desc}</p>
+              </motion.div>
+            ))}
+          </div>
         </motion.section>
 
         {/* Interactive Simulator Section */}
@@ -516,7 +516,7 @@ export default function SweepLandingPage({ onBackHome }: SweepLandingPageProps) 
             {/* Badges in footer CTA */}
             <div className="flex flex-wrap justify-center gap-4 pt-2">
               <a 
-                href="https://play.google.com" 
+                href="https://play.google.com/store/apps/details?id=com.sweep.screenshotdelete" 
                 target="_blank" 
                 rel="noreferrer"
                 className="bg-white text-slate-900 hover:bg-slate-50 px-6 py-3 rounded-2xl flex items-center gap-3 shadow-xl active:scale-[0.98] transition-all cursor-pointer"

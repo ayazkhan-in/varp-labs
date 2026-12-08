@@ -98,20 +98,41 @@
     
     <script>
       function updateFavicon() {
+        const fav = document.getElementById('favicon');
+        const fav32 = document.getElementById('favicon-32');
+        const fav16 = document.getElementById('favicon-16');
+        const appleTouch = document.getElementById('apple-touch');
+
         if (window.location.pathname.startsWith('/wellume')) {
-          document.getElementById('favicon').href = '/wellume-favicon.png';
-          document.getElementById('favicon-32').href = '/wellume-favicon-32.png';
-          document.getElementById('favicon-16').href = '/wellume-favicon-16.png';
-          document.getElementById('apple-touch').href = '/wellume-apple-touch.png';
+          fav.type = 'image/png';
+          fav.href = '/wellume-favicon.png';
+          fav32.type = 'image/png';
+          fav32.href = '/wellume-favicon-32.png';
+          fav16.type = 'image/png';
+          fav16.href = '/wellume-favicon-16.png';
+          appleTouch.href = '/wellume-apple-touch.png';
+          return;
+        }
+        if (window.location.pathname.startsWith('/sweep')) {
+          fav.type = 'image/svg+xml';
+          fav.href = '/sweep-favicon.svg';
+          fav32.type = 'image/svg+xml';
+          fav32.href = '/sweep-favicon.svg';
+          fav16.type = 'image/svg+xml';
+          fav16.href = '/sweep-favicon.svg';
+          appleTouch.href = '/sweep-favicon.svg';
           return;
         }
         const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         const mode = isDark ? 'favicon-w' : 'favicon-b';
         
-        document.getElementById('favicon').href = `/${mode}/favicon.ico`;
-        document.getElementById('favicon-32').href = `/${mode}/favicon-32x32.png`;
-        document.getElementById('favicon-16').href = `/${mode}/favicon-16x16.png`;
-        document.getElementById('apple-touch').href = `/${mode}/apple-touch-icon.png`;
+        fav.type = 'image/x-icon';
+        fav.href = `/${mode}/favicon.ico`;
+        fav32.type = 'image/png';
+        fav32.href = `/${mode}/favicon-32x32.png`;
+        fav16.type = 'image/png';
+        fav16.href = `/${mode}/favicon-16x16.png`;
+        appleTouch.href = `/${mode}/apple-touch-icon.png`;
       }
       
       // Update on page load

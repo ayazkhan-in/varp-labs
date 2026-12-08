@@ -23,7 +23,7 @@
   --wl-step-head: clamp(2.125rem, 1.35rem + 3.1vw, 3.75rem);
   --wl-step-display: clamp(2.35rem, 1.25rem + 5.3vw, 5.75rem);
 
-  --wl-margin: clamp(1.5rem, 4.5vw, 4.5rem);
+  --wl-margin: clamp(1.25rem, 4.5vw, 4.5rem);
   --wl-gutter: clamp(1rem, 2vw, 2rem);
 
   --wl-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -196,6 +196,39 @@
   }
 }
 
+/* Non-clickable store badges ("Launching soon") */
+.wl-store-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  font-family: var(--wl-font-text);
+  font-size: var(--wl-step-small);
+  font-weight: 600;
+  user-select: none;
+  cursor: default;
+}
+
+.wl-store-badge--muted {
+  background-color: var(--wl-surface);
+  color: var(--wl-muted);
+  border: 1px solid rgba(21, 20, 20, 0.12);
+}
+
+.wl-store-badge--dark {
+  background-color: rgba(247, 247, 246, 0.1);
+  color: rgba(247, 247, 246, 0.88);
+  border: 1px solid rgba(247, 247, 246, 0.18);
+}
+
+.wl-store-badge--light {
+  background-color: #FFFFFF;
+  color: var(--wl-muted);
+  border: 1px solid rgba(21, 20, 20, 0.12);
+}
+
 .wl-link {
   color: inherit;
   text-decoration: underline;
@@ -330,19 +363,27 @@
 [data-ui="wellume-today"] .wl-app-header {
   background-color: #D11556;
   color: #FFFFFF;
-  padding: 20px 20px 22px;
-  border-bottom-left-radius: 24px;
-  border-bottom-right-radius: 24px;
+  padding: 16px 16px 18px;
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+}
+
+@media (min-width: 640px) {
+  [data-ui="wellume-today"] .wl-app-header {
+    padding: 20px 20px 22px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+  }
 }
 
 [data-ui="wellume-today"] .wl-app-telemetry {
   background-color: rgba(110, 6, 42, 0.44);
-  border-radius: 999px;
-  padding: 8px 14px;
+  border-radius: 16px;
+  padding: 8px 12px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px 10px;
   font-size: 13px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -408,6 +449,12 @@
   background-color: #201E1E;
   color: #F7F7F6;
   border-radius: 24px;
-  padding: 24px;
+  padding: 18px;
   border: 1px solid rgba(247, 247, 246, 0.1);
+}
+
+@media (min-width: 640px) {
+  [data-ui="wellume-guardrails"] {
+    padding: 24px;
+  }
 }

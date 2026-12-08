@@ -19,8 +19,7 @@ import {
 } from 'lucide-react';
 import wellumeLogo from '../../assets/wellume-logo.png';
 import {
-  AppStoreButton,
-  GooglePlayButton,
+  StoreComingSoonRow,
   WellumeFooter,
 } from '../components/wellume/WellumeShared';
 import heroDewImg from '../../assets/wellume/wellume-air-dew.jpg';
@@ -383,8 +382,12 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
   const [skinFeel, setSkinFeel] = useState<SkinFeel>('Balanced');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [weatherIndex, setWeatherIndex] = useState(0);
+  const [isMobileViewport, setIsMobileViewport] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false,
+  );
 
   const shouldReduceMotion = useReducedMotion();
+  const disableParallax = Boolean(shouldReduceMotion || isMobileViewport);
 
   const heroRef = useRef<HTMLElement | null>(null);
   const routineRef = useRef<HTMLElement | null>(null);
@@ -456,7 +459,13 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
       }
     });
 
+    const mq = window.matchMedia('(max-width: 767px)');
+    const syncViewport = () => setIsMobileViewport(mq.matches);
+    syncViewport();
+    mq.addEventListener('change', syncViewport);
+
     return () => {
+      mq.removeEventListener('change', syncViewport);
       document.body.style.backgroundColor = prevBg;
       document.body.style.color = prevColor;
       document.documentElement.classList.remove('wl-js');
@@ -502,9 +511,9 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
         initial={shouldReduceMotion ? false : { opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: EASE_OUT }}
-        className="w-full py-5"
+        className="w-full py-4 sm:py-5"
       >
-        <div className="wl-wrap flex items-center justify-between gap-6">
+        <div className="wl-wrap flex items-center justify-between gap-4 sm:gap-6">
           <a href="#top" className="flex items-center gap-2.5 no-underline text-[#151414]">
             <img
               src={wellumeLogo}
@@ -516,7 +525,7 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
             <span className="wl-body font-semibold tracking-tight">wellume</span>
           </a>
 
-          <div className="flex items-center gap-7">
+          <div className="flex items-center gap-4 sm:gap-7">
             <nav
               aria-label="wellume sections"
               className="hidden md:flex items-center gap-7 wl-small font-medium"
@@ -543,8 +552,8 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
               </a>
             </nav>
 
-            <a href="#access" className="wl-btn-primary">
-              Download app
+            <a href="#routine-engine" className="wl-btn-primary">
+              Try live routine
             </a>
             <button
               type="button"
@@ -561,19 +570,19 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile sections"
-            className="md:hidden wl-wrap pt-4 pb-2 flex flex-wrap gap-x-6 gap-y-3 wl-body font-medium"
+            className="md:hidden wl-wrap pt-3 pb-1 flex flex-wrap gap-x-5 gap-y-1 wl-body font-medium"
           >
             <a
               href="#routine-engine"
               onClick={() => setMobileMenuOpen(false)}
-              className="wl-link"
+              className="wl-link inline-flex items-center min-h-[44px]"
             >
               Routine
             </a>
             <a
               href="#analysis"
               onClick={() => setMobileMenuOpen(false)}
-              className="wl-link"
+              className="wl-link inline-flex items-center min-h-[44px]"
             >
               Analysis
             </a>
@@ -583,7 +592,7 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
                 setMobileMenuOpen(false);
                 handleRouteClick(e, '/wellume/privacy');
               }}
-              className="wl-link"
+              className="wl-link inline-flex items-center min-h-[44px]"
             >
               Privacy Policy
             </a>
@@ -593,7 +602,7 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
                 setMobileMenuOpen(false);
                 handleRouteClick(e, '/wellume/terms');
               }}
-              className="wl-link"
+              className="wl-link inline-flex items-center min-h-[44px]"
             >
               Terms &amp; Conditions
             </a>
@@ -603,13 +612,11 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
 
       <main>
         {/* Hero — sentence-as-layout with weather-morphing inline pill & scroll-receding coastal vista */}
-        <section ref={heroRef} className="wl-wrap pt-8 md:pt-14 pb-16 md:pb-24">
-          <div className="space-y-8 md:space-y-10">
+        <section ref={heroRef} className="wl-wrap pt-5 sm:pt-8 md:pt-14 pb-12 md:pb-24">
+          <div className="space-y-6 md:space-y-10">
             <motion.div
-              style={
-                shouldReduceMotion ? undefined : { y: heroCopyY, opacity: heroCopyOpacity }
-              }
-              className="space-y-8 md:space-y-10"
+              style={disableParallax ? undefined : { y: heroCopyY, opacity: heroCopyOpacity }}
+              className="space-y-6 md:space-y-10"
             >
               <h1 className="wl-display wl-lines max-w-[16ch]">
                 <span className="wl-line">
@@ -658,7 +665,7 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
                 </span>
               </h1>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pt-2">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end pt-1 sm:pt-2">
                 <div
                   className="lg:col-span-6 wl-hero-load"
                   style={{ '--d': '280ms' } as React.CSSProperties}
@@ -670,23 +677,17 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
                 </div>
 
                 <div
-                  className="lg:col-span-6 flex flex-wrap items-center lg:justify-end gap-3.5 wl-hero-load"
+                  className="lg:col-span-6 flex items-start lg:justify-end wl-hero-load"
                   style={{ '--d': '380ms' } as React.CSSProperties}
                 >
-                <AppStoreButton variant="primary" label="App Store" />
-                <GooglePlayButton variant="dark" label="Google Play" />
-                <a href="#routine-engine" className="wl-link wl-small font-medium ml-1">
-                  Try live routine
-                </a>
+                  <StoreComingSoonRow badgeVariant="muted" align="end" />
                 </div>
               </div>
             </motion.div>
 
-            <figure className="wl-shutter w-full aspect-[3/2] md:aspect-[16/7] rounded-2xl md:rounded-3xl mt-4">
+            <figure className="wl-shutter w-full aspect-[16/10] sm:aspect-[16/8] md:aspect-[16/7] rounded-2xl md:rounded-3xl mt-2 sm:mt-4">
               <motion.div
-                style={
-                  shouldReduceMotion ? undefined : { y: heroImageY, scale: heroImageScale }
-                }
+                style={disableParallax ? undefined : { y: heroImageY, scale: heroImageScale }}
                 className="w-full h-full"
               >
                 <img
@@ -703,9 +704,9 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
         </section>
 
         {/* Section 1: Interactive Dynamic Environmental Routine Engine */}
-        <section ref={routineRef} id="routine-engine" className="wl-wrap py-16 md:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-5 lg:sticky lg:top-10 space-y-8">
+        <section ref={routineRef} id="routine-engine" className="wl-wrap py-12 md:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-10 space-y-6 sm:space-y-8">
               <div className="space-y-4">
                 <MaskedHeading className="wl-head" reducedMotion={shouldReduceMotion}>
                   Built for today’s air
@@ -759,21 +760,21 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
 
             {/* Live [data-ui] Mobile Interface Fragment */}
             <motion.div
-              style={shouldReduceMotion ? undefined : { y: routineCardY }}
+              style={disableParallax ? undefined : { y: routineCardY }}
               initial={shouldReduceMotion ? false : { opacity: 0, y: 48, scale: 0.94 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.06 }}
               transition={{ duration: 0.85, ease: EASE_EXPO }}
               className="lg:col-span-7"
             >
-              <div data-ui="wellume-today" className="max-w-[540px] lg:ml-auto">
-                <div className="wl-app-header space-y-4">
+              <div data-ui="wellume-today" className="max-w-[540px] mx-auto lg:ml-auto lg:mr-0">
+                <div className="wl-app-header space-y-3.5 sm:space-y-4">
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p className="text-[13px] opacity-90 m-0">wellume · Live simulation</p>
-                      <p className="text-[28px] font-bold leading-tight m-0">Today</p>
+                      <p className="text-[26px] sm:text-[28px] font-bold leading-tight m-0">Today</p>
                     </div>
-                    <div className="bg-white text-[#151414] rounded-full px-3.5 py-1.5 text-[13px] font-semibold flex items-center gap-1.5 wl-tabular">
+                    <div className="bg-white text-[#151414] rounded-full px-3 sm:px-3.5 py-1.5 text-[13px] font-semibold flex items-center gap-1.5 wl-tabular shrink-0">
                       <Sparkles size={14} className="text-[#C81453]" />
                       <span>14d streak</span>
                     </div>
@@ -792,11 +793,11 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
                     <span>{activeScenario.temp}</span>
                   </motion.div>
 
-                  <div className="grid grid-cols-7 gap-1.5 text-center pt-1">
+                  <div className="grid grid-cols-7 gap-1 sm:gap-1.5 text-center pt-1">
                     {WEEK_DAYS.map((d) => (
                       <div
                         key={d.date}
-                        className={`rounded-xl py-2 text-[13px] wl-tabular ${
+                        className={`rounded-xl py-1.5 sm:py-2 text-[13px] wl-tabular ${
                           d.active ? 'bg-white text-[#151414] font-semibold' : 'text-white/90'
                         }`}
                       >
@@ -807,7 +808,7 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
                   </div>
                 </div>
 
-                <div className="p-4 sm:p-5 space-y-4">
+                <div className="p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
                   {/* AM / PM / Night Segmented Pill */}
                   <div
                     className="grid grid-cols-3 bg-[#ECECE9] p-1 rounded-full gap-1"
@@ -821,7 +822,7 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
                         role="tab"
                         aria-selected={timeSlot === slot}
                         onClick={() => setTimeSlot(slot)}
-                        className={`py-2 px-3 rounded-full text-[14px] font-semibold cursor-pointer border-0 transition-colors ${
+                        className={`min-h-[44px] py-2 px-2 sm:px-3 rounded-full text-[14px] font-semibold cursor-pointer border-0 transition-colors ${
                           timeSlot === slot
                             ? 'bg-white text-[#151414]'
                             : 'bg-transparent text-[#524D4B]'
@@ -858,7 +859,7 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
                             }}
                             className="wl-app-step"
                           >
-                            <div className="flex items-start gap-3.5 min-w-0">
+                            <div className="flex items-start gap-3 sm:gap-3.5 min-w-0">
                               <div className="wl-app-icon-box" aria-hidden="true">
                                 {renderStepIcon(step.icon)}
                               </div>
@@ -866,7 +867,7 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
                                 <p className="text-[16px] font-semibold leading-snug m-0 text-[#151414]">
                                   {step.product}
                                 </p>
-                                <div className="flex flex-wrap items-center gap-2">
+                                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                                   <span className="text-[13px] text-[#524D4B]">{step.role}</span>
                                   <span className={`wl-why-chip ${toneClass}`}>{step.why}</span>
                                   <span className="text-[13px] text-[#524D4B]">
@@ -881,13 +882,17 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
                               onClick={() => toggleStep(step.id)}
                               aria-label={`Mark ${step.product} ${done ? 'incomplete' : 'complete'}`}
                               aria-pressed={done}
-                              className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 cursor-pointer border-0 transition-colors ${
-                                done
-                                  ? 'bg-[#151414] text-white'
-                                  : 'bg-[#ECECE9] text-[#ECECE9]'
-                              }`}
+                              className="w-11 h-11 -mr-1.5 rounded-full flex items-center justify-center shrink-0 cursor-pointer border-0 bg-transparent"
                             >
-                              {done && <Check size={15} strokeWidth={2.5} />}
+                              <span
+                                className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+                                  done
+                                    ? 'bg-[#151414] text-white'
+                                    : 'bg-[#ECECE9] text-[#ECECE9]'
+                                }`}
+                              >
+                                {done && <Check size={15} strokeWidth={2.5} />}
+                              </span>
                             </button>
                           </motion.div>
                         );
@@ -911,7 +916,7 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
                           type="button"
                           onClick={() => setSkinFeel(feel)}
                           aria-pressed={skinFeel === feel}
-                          className={`py-2 px-3 rounded-full text-[14px] font-medium cursor-pointer border-0 transition-colors ${
+                          className={`min-h-[44px] py-2 px-3 rounded-full text-[14px] font-medium cursor-pointer border-0 transition-colors ${
                             skinFeel === feel
                               ? 'bg-[#151414] text-white'
                               : 'bg-[#ECECE9] text-[#151414]'
@@ -935,19 +940,19 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
         {/* Section 2: Three Full-Bleed Colour Chapters */}
         <section id="analysis" aria-label="Core capabilities">
           {/* Chapter A — Guided AI Skin Analysis on Mineral Stone */}
-          <div className="bg-[#ECECE9] text-[#151414] py-16 md:py-24">
-            <div className="wl-wrap grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="bg-[#ECECE9] text-[#151414] py-12 md:py-24">
+            <div className="wl-wrap grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
               <div ref={portraitRef} className="lg:col-span-5">
                 <motion.div
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 28, scale: 0.96 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, amount: 0.05 }}
                   transition={{ duration: 0.85, ease: EASE_EXPO }}
-                  className="overflow-clip rounded-2xl aspect-[3/4]"
+                  className="overflow-clip rounded-2xl aspect-[4/4] sm:aspect-[4/5] lg:aspect-[3/4]"
                 >
                   <motion.img
                     style={
-                      shouldReduceMotion ? undefined : { y: portraitY, scale: portraitScale }
+                      disableParallax ? undefined : { y: portraitY, scale: portraitScale }
                     }
                     src={skinDaylightImg}
                     alt="Unretouched natural daylight portrait showing real skin texture along cheek and temple"
@@ -1022,8 +1027,8 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
           </div>
 
           {/* Chapter B — Current Shelf & Gap-Fill Discovery on Deep Berry Crimson */}
-          <div className="bg-[#A81449] text-white py-16 md:py-24">
-            <div className="wl-wrap grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="bg-[#A81449] text-white py-12 md:py-24">
+            <div className="wl-wrap grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
               <motion.div
                 initial={shouldReduceMotion ? false : { opacity: 0, x: -36 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -1055,7 +1060,7 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
                   className="overflow-clip rounded-2xl aspect-[16/10]"
                 >
                   <motion.img
-                    style={shouldReduceMotion ? undefined : { y: shelfY, scale: shelfScale }}
+                    style={disableParallax ? undefined : { y: shelfY, scale: shelfScale }}
                     src={shelfEditImg}
                     alt="Three frosted glass skincare droppers and a ceramic jar on pale travertine stone in morning light"
                     width={1600}
@@ -1069,11 +1074,11 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
           </div>
 
           {/* Chapter C — Ingredient Safety & Pacing Guardrails on Obsidian Ink */}
-          <div className="bg-[#151414] text-[#F7F7F6] py-16 md:py-24">
-            <div className="wl-wrap grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="bg-[#151414] text-[#F7F7F6] py-12 md:py-24">
+            <div className="wl-wrap grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
               <div className="lg:col-span-6 order-2 lg:order-1">
-                <div data-ui="wellume-guardrails" className="space-y-4">
-                  <div className="flex items-center justify-between gap-4 pb-2">
+                <div data-ui="wellume-guardrails" className="space-y-3.5 sm:space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-1 sm:pb-2">
                     <span className="text-[16px] font-semibold">Active Safety &amp; Pacing</span>
                     <span className="text-[13px] px-3 py-1 rounded-full bg-[#A81449] text-white font-medium">
                       Conflict blocked
@@ -1148,14 +1153,14 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
         </section>
 
         {/* Section 3: Daily Check-Ins & Bi-Weekly Re-Scans */}
-        <section ref={loopRef} id="loop" className="wl-wrap py-16 md:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <section ref={loopRef} id="loop" className="wl-wrap py-12 md:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.08 }}
               transition={{ duration: 0.7, ease: EASE_EXPO }}
-              className="lg:col-span-5 lg:sticky lg:top-10 space-y-6"
+              className="lg:col-span-5 lg:sticky lg:top-10 space-y-5 sm:space-y-6"
             >
               <h2 className="wl-head">Daily feel, bi-weekly proof</h2>
               <p className="wl-body text-[#151414]">
@@ -1167,7 +1172,7 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
               <figure className="overflow-clip rounded-2xl aspect-[16/10] mt-4">
                 <motion.img
                   style={
-                    shouldReduceMotion ? undefined : { scale: loopImageScale, y: loopImageY }
+                    disableParallax ? undefined : { scale: loopImageScale, y: loopImageY }
                   }
                   src={heroDewImg}
                   alt="Fine condensation droplets refracting morning light across glass and stone"
@@ -1179,7 +1184,7 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
               </figure>
             </motion.div>
 
-            <ol className="lg:col-span-7 list-none m-0 p-0 space-y-10">
+            <ol className="lg:col-span-7 list-none m-0 p-0 space-y-7 md:space-y-10">
               {LOOP_CADENCE.map((item, idx) => (
                 <motion.li
                   key={item.moment}
@@ -1198,8 +1203,8 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
         </section>
 
         {/* Section 4: Closing Inverted CTA */}
-        <section id="access" className="bg-[#151414] text-[#F7F7F6] py-20 md:py-24">
-          <div className="wl-wrap space-y-10">
+        <section id="access" className="bg-[#151414] text-[#F7F7F6] py-14 md:py-24">
+          <div className="wl-wrap space-y-7 md:space-y-10">
             <MaskedHeading
               className="wl-display text-[#F7F7F6] max-w-[14ch]"
               reducedMotion={shouldReduceMotion}
@@ -1212,18 +1217,23 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.08 }}
               transition={{ duration: 0.65, delay: 0.14, ease: EASE_OUT }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end"
             >
               <div className="lg:col-span-6 space-y-3">
                 <p className="wl-lead text-[#F7F7F6] max-w-[40ch]">
-                  Download wellume on iOS and Android to build daily routines around your shelf and
+                  Coming soon to iOS and Android—built to adapt daily routines around your shelf and
                   today’s air.
                 </p>
               </div>
 
-              <div className="lg:col-span-6 flex flex-wrap lg:justify-end gap-4">
-                <AppStoreButton variant="primary" label="Download on App Store" />
-                <GooglePlayButton variant="light" label="Get it on Google Play" />
+              <div className="lg:col-span-6">
+                <StoreComingSoonRow
+                  badgeVariant="dark"
+                  noteClassName="text-[#F7F7F6]/85"
+                  align="end"
+                  appStoreLabel="App Store"
+                  playStoreLabel="Google Play"
+                />
               </div>
             </motion.div>
           </div>

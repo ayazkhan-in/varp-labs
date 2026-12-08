@@ -177,10 +177,8 @@ export const PROJECTS: Project[] = [
     extendedDescription: 'Sweep intelligently monitors your device storage and automatically deletes screenshots based on age, size, and custom rules you define. It includes smart categorization, manual review options, and detailed analytics to help you reclaim storage space without losing important captures.',
     image: sweepImg,
     stats: [
-      { label: 'storage freed', value: '1.2M GB' },
-      { label: 'screenshots deleted', value: '50M+' },
-      { label: 'user satisfaction', value: '92%' },
-      { label: 'daily active users', value: '8k' }
+      { label: 'screenshots detected', value: '80k+' },
+      { label: 'cleaned', value: '40k+' }
     ],
     techStack: ['Swift', 'iOS SDK', 'CloudKit', 'Core ML', 'AVFoundation'],
     architecture: [

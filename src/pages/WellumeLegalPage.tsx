@@ -95,12 +95,12 @@ export default function WellumeLegalPage({ mode, onNavigate }: WellumeLegalPageP
   return (
     <div className="wellume-page" id="top">
       {/* Standalone wellume Header — links only within wellume */}
-      <header className="w-full py-5">
-        <div className="wl-wrap flex items-center justify-between gap-6">
+      <header className="w-full py-4 sm:py-5">
+        <div className="wl-wrap flex items-center justify-between gap-4 sm:gap-6">
           <a
             href="/wellume"
             onClick={(e) => handleLink(e, '/wellume')}
-            className="flex items-center gap-2.5 no-underline text-[#151414]"
+            className="flex items-center gap-2.5 no-underline text-[#151414] shrink-0"
           >
             <img
               src={wellumeLogo}
@@ -112,26 +112,33 @@ export default function WellumeLegalPage({ mode, onNavigate }: WellumeLegalPageP
             <span className="wl-body font-semibold tracking-tight">wellume</span>
           </a>
 
-          <div className="flex items-center gap-6">
-            <nav aria-label="wellume legal navigation" className="flex items-center gap-6 wl-small font-medium">
+          <div className="flex items-center">
+            <nav
+              aria-label="wellume legal navigation"
+              className="flex items-center gap-4 sm:gap-6 wl-small font-medium"
+            >
               <a
                 href="/wellume"
                 onClick={(e) => handleLink(e, '/wellume')}
-                className="wl-link"
+                className="wl-link inline-flex items-center min-h-[44px]"
               >
                 Overview
               </a>
               <a
                 href="/wellume/privacy"
                 onClick={(e) => handleLink(e, '/wellume/privacy')}
-                className={`wl-link ${isPrivacy ? 'font-semibold' : ''}`}
+                className={`wl-link inline-flex items-center min-h-[44px] ${
+                  isPrivacy ? 'font-semibold' : ''
+                }`}
               >
                 Privacy
               </a>
               <a
                 href="/wellume/terms"
                 onClick={(e) => handleLink(e, '/wellume/terms')}
-                className={`wl-link ${!isPrivacy ? 'font-semibold' : ''}`}
+                className={`wl-link inline-flex items-center min-h-[44px] ${
+                  !isPrivacy ? 'font-semibold' : ''
+                }`}
               >
                 Terms
               </a>
@@ -140,9 +147,9 @@ export default function WellumeLegalPage({ mode, onNavigate }: WellumeLegalPageP
         </div>
       </header>
 
-      <main className="wl-wrap pt-8 md:pt-14 pb-16 md:pb-20">
-        <div className="space-y-10 md:space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <main className="wl-wrap pt-6 sm:pt-8 md:pt-14 pb-12 md:pb-20">
+        <div className="space-y-8 md:space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
             <div className="lg:col-span-6 overflow-hidden pb-[0.12em] -mb-[0.12em]">
               <motion.h1
                 initial={shouldReduceMotion ? false : { y: '100%' }}
@@ -173,7 +180,7 @@ export default function WellumeLegalPage({ mode, onNavigate }: WellumeLegalPageP
             </motion.div>
           </div>
 
-          <div className="space-y-12 md:space-y-16 pt-4">
+          <div className="space-y-9 md:space-y-14 pt-2 sm:pt-4">
             {sections.map((item, idx) => (
               <motion.article
                 key={item.title}

@@ -110,9 +110,29 @@ export default function App() {
         fav.type = 'image/png';
         fav.href = '/wellume-favicon.png';
       }
-      if (fav32) fav32.href = '/wellume-favicon-32.png';
-      if (fav16) fav16.href = '/wellume-favicon-16.png';
+      if (fav32) {
+        fav32.type = 'image/png';
+        fav32.href = '/wellume-favicon-32.png';
+      }
+      if (fav16) {
+        fav16.type = 'image/png';
+        fav16.href = '/wellume-favicon-16.png';
+      }
       if (appleTouch) appleTouch.href = '/wellume-apple-touch.png';
+    } else if (currentPath.startsWith('/sweep')) {
+      if (fav) {
+        fav.type = 'image/svg+xml';
+        fav.href = '/sweep-favicon.svg';
+      }
+      if (fav32) {
+        fav32.type = 'image/svg+xml';
+        fav32.href = '/sweep-favicon.svg';
+      }
+      if (fav16) {
+        fav16.type = 'image/svg+xml';
+        fav16.href = '/sweep-favicon.svg';
+      }
+      if (appleTouch) appleTouch.href = '/sweep-favicon.svg';
     } else {
       const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       const mode = isDark ? 'favicon-w' : 'favicon-b';
@@ -120,8 +140,14 @@ export default function App() {
         fav.type = 'image/x-icon';
         fav.href = `/${mode}/favicon.ico`;
       }
-      if (fav32) fav32.href = `/${mode}/favicon-32x32.png`;
-      if (fav16) fav16.href = `/${mode}/favicon-16x16.png`;
+      if (fav32) {
+        fav32.type = 'image/png';
+        fav32.href = `/${mode}/favicon-32x32.png`;
+      }
+      if (fav16) {
+        fav16.type = 'image/png';
+        fav16.href = `/${mode}/favicon-16x16.png`;
+      }
       if (appleTouch) appleTouch.href = `/${mode}/apple-touch-icon.png`;
     }
   }, [currentPath]);
