@@ -302,26 +302,38 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .wl-js .wl-lines .wl-line-inner {
-    transform: translateY(104%);
-    animation: wl-line-up 850ms var(--wl-ease-expo) forwards;
-    animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+    transform: translateY(106%);
+  }
+
+  .wl-js.wl-hero-ready .wl-lines .wl-line-inner {
+    animation: wl-line-up 760ms var(--wl-ease-expo) forwards;
+    animation-delay: calc(var(--i, 0) * 90ms + 30ms);
   }
 
   .wl-js .wl-hero-load {
     opacity: 0;
     transform: translateY(14px);
-    animation: wl-load-rise 600ms var(--wl-ease-out) forwards;
-    animation-delay: var(--d, 320ms);
+  }
+
+  .wl-js.wl-hero-ready .wl-hero-load {
+    animation: wl-load-rise 560ms var(--wl-ease-out) forwards;
+    animation-delay: var(--d, 140ms);
   }
 
   .wl-js .wl-shutter {
     clip-path: inset(0 0 100% 0);
-    animation: wl-shutter-open 1050ms var(--wl-ease-in-out) 140ms forwards;
+  }
+
+  .wl-js.wl-hero-ready .wl-shutter {
+    animation: wl-shutter-open 700ms var(--wl-ease-in-out) 40ms forwards;
   }
 
   .wl-js .wl-shutter img {
-    transform: scale(1.1);
-    animation: wl-shutter-settle 1350ms var(--wl-ease-soft) 140ms forwards;
+    transform: scale(1.08);
+  }
+
+  .wl-js.wl-hero-ready .wl-shutter img {
+    animation: wl-shutter-settle 920ms var(--wl-ease-soft) 40ms forwards;
   }
 }
 

@@ -23,7 +23,7 @@ export default function GlowBackground() {
       mouseY.set(e.clientY - 250); // Offset by half the height
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
     };
@@ -35,7 +35,7 @@ export default function GlowBackground() {
   if (!isMounted) return null;
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-10 overflow-hidden">
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
       {/* Background radial dots for that labs visual structure */}
       <div 
         className="absolute inset-0 opacity-[0.03]" 
@@ -50,10 +50,10 @@ export default function GlowBackground() {
       
       {/* Floating ambient grid glow */}
       <motion.div
-        className="fixed w-[500px] h-[500px] bg-white/[0.02] rounded-full blur-[100px] pointer-events-none hidden md:block"
+        className="fixed top-0 left-0 w-[500px] h-[500px] bg-white/[0.02] rounded-full blur-[100px] pointer-events-none hidden md:block will-change-transform"
         style={{
-          left: glowX,
-          top: glowY,
+          x: glowX,
+          y: glowY,
         }}
       />
     </div>

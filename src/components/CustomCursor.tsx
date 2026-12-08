@@ -62,10 +62,10 @@ export default function CustomCursor() {
       setIsHovered(isInteractive);
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
     document.addEventListener('mouseenter', handleMouseEnter);
-    window.addEventListener('mouseover', handleMouseOver);
+    window.addEventListener('mouseover', handleMouseOver, { passive: true });
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
@@ -80,10 +80,10 @@ export default function CustomCursor() {
 
   return (
     <motion.div
-      className="fixed inset-0 pointer-events-none z-[9999] hidden md:block mix-blend-difference"
+      className="fixed top-0 left-0 w-6 h-6 pointer-events-none z-[9999] hidden md:block mix-blend-difference"
       style={{
-        left: cursorX,
-        top: cursorY,
+        x: cursorX,
+        y: cursorY,
         willChange: 'transform',
       }}
     >

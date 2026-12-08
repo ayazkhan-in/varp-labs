@@ -1,4 +1,4 @@
-import { useState, useEffect, Suspense, lazy, useCallback, useMemo } from 'react';
+import { useState, useEffect, Suspense, lazy, useCallback, useMemo, useRef } from 'react';
 import { motion } from 'motion/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Analytics } from '@vercel/analytics/react';
@@ -17,19 +17,38 @@ import ScrollIndicator from './components/ScrollIndicator';
 import ProjectsGallery from './components/ProjectsGallery';
 import { FloatingPaths } from './components/BackgroundPaths';
 
-// Lazy load landing pages for code splitting
+import WellumeLandingPage from './pages/WellumeLandingPage';
+
+// Lazy load secondary landing/legal pages for code splitting
 const SweepLandingPage = lazy(() => import('./pages/SweepLandingPage'));
 const QRLogLandingPage = lazy(() => import('./pages/QRLogLandingPage'));
 const TeachbackLandingPage = lazy(() => import('./pages/TeachbackLandingPage'));
-const WellumeLandingPage = lazy(() => import('./pages/WellumeLandingPage'));
 const WellumeLegalPage = lazy(() => import('./pages/WellumeLegalPage'));
+const FlowLandingPage = lazy(() => import('./pages/FlowLandingPage'));
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeTab, setActiveTab] = useState<'work' | 'services' | 'contact'>('work');
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const hasManualViewChoice = useRef(false);
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches) {
+      return 'list';
+    }
+    return 'grid';
+  });
   const [showShader, setShowShader] = useState(true);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 767px)');
+    const handleMediaChange = (e: MediaQueryListEvent) => {
+      if (!hasManualViewChoice.current) {
+        setViewMode(e.matches ? 'list' : 'grid');
+      }
+    };
+    mediaQuery.addEventListener('change', handleMediaChange);
+    return () => mediaQuery.removeEventListener('change', handleMediaChange);
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -75,6 +94,11 @@ export default function App() {
       description = 'Terms and Conditions governing use of the wellume climate-adaptive skincare app by Varp Labs.';
       ogImage = '/og-wellume.png';
       url = 'https://varplabs.com/wellume/terms';
+    } else if (currentPath === '/flow') {
+      title = 'Flow — Desktop Teleprompter';
+      description = 'Flow opens a distraction-free teleprompter beside your camera—with offline voice following, manual WPM pacing, and native screen capture exclusion.';
+      ogImage = '/flow-favicon.png';
+      url = 'https://varplabs.com/flow';
     }
 
     document.title = title;
@@ -133,6 +157,20 @@ export default function App() {
         fav16.href = '/sweep-favicon.svg';
       }
       if (appleTouch) appleTouch.href = '/sweep-favicon.svg';
+    } else if (currentPath.startsWith('/flow')) {
+      if (fav) {
+        fav.type = 'image/png';
+        fav.href = '/flow-favicon.png';
+      }
+      if (fav32) {
+        fav32.type = 'image/png';
+        fav32.href = '/flow-favicon.png';
+      }
+      if (fav16) {
+        fav16.type = 'image/png';
+        fav16.href = '/flow-favicon.png';
+      }
+      if (appleTouch) appleTouch.href = '/flow-favicon.png';
     } else {
       const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       const mode = isDark ? 'favicon-w' : 'favicon-b';
@@ -188,7 +226,7 @@ export default function App() {
   const visibleProjects = useMemo(() => PROJECTS.slice(3), []);
 
   return (
-    <div className={`relative min-h-screen bg-background text-on-surface font-sans selection:bg-primary selection:text-on-primary ${!currentPath.startsWith('/sweep') && !currentPath.startsWith('/qrlog') && !currentPath.startsWith('/qr-log') && !currentPath.startsWith('/teachback') && !currentPath.startsWith('/wellume') ? 'custom-cursor-active' : ''}`}>
+    <div className={`relative min-h-screen bg-background text-on-surface font-sans selection:bg-primary selection:text-on-primary ${!currentPath.startsWith('/sweep') && !currentPath.startsWith('/qrlog') && !currentPath.startsWith('/qr-log') && !currentPath.startsWith('/teachback') && !currentPath.startsWith('/wellume') && !currentPath.startsWith('/flow') ? 'custom-cursor-active' : ''}`}>
       <SpeedInsights />
       <Analytics />
 
@@ -205,16 +243,18 @@ export default function App() {
           <TeachbackLandingPage onBackHome={() => navigate('/')} />
         </Suspense>
       ) : currentPath === '/wellume' ? (
-        <Suspense fallback={<div className="min-h-screen bg-[#F7F7F6] flex items-center justify-center"><div className="text-[#524D4B]">Loading wellume...</div></div>}>
-          <WellumeLandingPage onNavigate={navigate} />
-        </Suspense>
+        <WellumeLandingPage onNavigate={navigate} />
       ) : currentPath === '/wellume/privacy' || currentPath === '/wellume/privacy-policy' ? (
-        <Suspense fallback={<div className="min-h-screen bg-[#F7F7F6] flex items-center justify-center"><div className="text-[#524D4B]">Loading...</div></div>}>
+        <Suspense fallback={<div className="min-h-screen bg-[#F7F7F6]" aria-hidden="true" />}>
           <WellumeLegalPage mode="privacy" onNavigate={navigate} />
         </Suspense>
       ) : currentPath === '/wellume/terms' || currentPath === '/wellume/terms-and-conditions' ? (
-        <Suspense fallback={<div className="min-h-screen bg-[#F7F7F6] flex items-center justify-center"><div className="text-[#524D4B]">Loading...</div></div>}>
+        <Suspense fallback={<div className="min-h-screen bg-[#F7F7F6]" aria-hidden="true" />}>
           <WellumeLegalPage mode="terms" onNavigate={navigate} />
+        </Suspense>
+      ) : currentPath === '/flow' ? (
+        <Suspense fallback={<div className="min-h-screen bg-[#0b4be0]" aria-hidden="true" />}>
+          <FlowLandingPage onBackHome={() => navigate('/')} />
         </Suspense>
       ) : (
         <>
@@ -282,7 +322,7 @@ export default function App() {
       </header>
 
       {/* Main Container Core */}
-      <main className="pt-24 select-text">
+      <main className="relative z-10 pt-24 select-text">
         
         {/* Section 1: Hero Section */}
         <section className="relative w-full overflow-hidden border-b border-white/5 bg-background">
@@ -364,13 +404,13 @@ export default function App() {
         </section>
 
         {/* Section 2: Milestones Grid */}
-        <section className="border-y border-white/5 bg-black/30 backdrop-blur-sm select-text">
+        <section className="border-y border-white/5 bg-black/40 select-text">
           <div className="max-w-7xl mx-auto px-6 md:px-12 py-16 grid grid-cols-2 lg:grid-cols-4 gap-8">
             <motion.div 
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: 0, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: 0, ease: [0.16, 1, 0.3, 1] }}
               className="space-y-1 p-2 border-l border-white/5"
             >
               <h3 className="font-display text-3xl md:text-4xl font-semibold text-primary tracking-tight lowercase">100k+</h3>
@@ -378,10 +418,10 @@ export default function App() {
             </motion.div>
 
             <motion.div 
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
               className="space-y-1 p-2 border-l border-white/5"
             >
               <h3 className="font-display text-3xl md:text-4xl font-semibold text-primary tracking-tight lowercase">global</h3>
@@ -389,10 +429,10 @@ export default function App() {
             </motion.div>
 
             <motion.div 
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
               className="space-y-1 p-2 border-l border-white/5"
             >
               <h3 className="font-display text-3xl md:text-4xl font-semibold text-primary tracking-tight lowercase">99.9%</h3>
@@ -400,10 +440,10 @@ export default function App() {
             </motion.div>
 
             <motion.div 
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
               className="space-y-1 p-2 border-l border-white/5"
             >
               <h3 className="font-display text-3xl md:text-4xl font-semibold text-primary tracking-tight lowercase">12+</h3>
@@ -423,8 +463,13 @@ export default function App() {
             {/* View Mode Toggle */}
             <div className="flex bg-black/35 border border-white/10 p-0.5 rounded-lg items-center gap-0.5 shadow-inner shrink-0 select-none">
               <button
-                onClick={() => setViewMode('grid')}
-                className={`p-1.5 rounded-md transition-all cursor-pointer ${
+                onClick={() => {
+                  hasManualViewChoice.current = true;
+                  setViewMode('grid');
+                }}
+                aria-label="Grid view"
+                aria-pressed={viewMode === 'grid'}
+                className={`p-1.5 rounded-md transition-colors cursor-pointer ${
                   viewMode === 'grid' 
                     ? 'bg-primary text-background' 
                     : 'text-zinc-500 hover:text-primary'
@@ -434,8 +479,13 @@ export default function App() {
                 <LayoutGrid size={14} />
               </button>
               <button
-                onClick={() => setViewMode('list')}
-                className={`p-1.5 rounded-md transition-all cursor-pointer ${
+                onClick={() => {
+                  hasManualViewChoice.current = true;
+                  setViewMode('list');
+                }}
+                aria-label="List view"
+                aria-pressed={viewMode === 'list'}
+                className={`p-1.5 rounded-md transition-colors cursor-pointer ${
                   viewMode === 'list' 
                     ? 'bg-primary text-background' 
                     : 'text-zinc-500 hover:text-primary'

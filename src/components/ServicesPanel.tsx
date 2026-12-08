@@ -29,15 +29,15 @@ export default function ServicesPanel() {
         {SERVICES.map((service, index) => (
           <motion.div
             key={service.id}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{
-              duration: 0.6,
-              delay: index * 0.1,
+              duration: 0.45,
+              delay: (index % 2) * 0.06,
               ease: [0.16, 1, 0.3, 1] // Custom refined cubic-bezier easeOut
             }}
-            className="group border border-white/5 bg-white/[0.01] p-8 space-y-6 hover:bg-white/[0.02] hover:border-white/10 transition-all duration-300 flex flex-col justify-between"
+            className="group border border-white/5 bg-white/[0.01] p-8 space-y-6 hover:bg-white/[0.02] hover:border-white/10 transition-colors duration-200 flex flex-col justify-between"
           >
             <div className="space-y-4">
               {/* Service Icon indicator */}

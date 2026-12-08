@@ -1,31 +1,24 @@
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { useState } from 'react';
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'motion/react';
 
 export default function ScrollIndicator() {
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const { scrollY, scrollYProgress } = useScroll();
+  const [scrollPercent, setScrollPercent] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const currentScroll = window.scrollY;
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    const nextVisible = latest > 400;
+    if (nextVisible !== isVisible) {
+      setIsVisible(nextVisible);
+    }
+  });
 
-      if (totalHeight > 0) {
-        setScrollProgress(currentScroll / totalHeight);
-      }
-
-      // Show indicator when user has scrolled past 400px (typically past the main hero title block)
-      setIsVisible(currentScroll > 400);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    // Initial call
-    handleScroll();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    const nextPercent = Math.round(latest * 100);
+    if (nextPercent !== scrollPercent) {
+      setScrollPercent(nextPercent);
+    }
+  });
 
   const handleScrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -44,22 +37,22 @@ export default function ScrollIndicator() {
           {/* Vertical Track indicator */}
           <div className="relative w-[2px] h-36 bg-white/10 rounded-full overflow-hidden">
             <motion.div
-              className="absolute top-0 inset-x-0 bg-primary origin-top"
+              className="absolute inset-0 bg-primary origin-top will-change-transform"
               style={{
-                height: `${scrollProgress * 100}%`,
+                scaleY: scrollYProgress,
               }}
             />
           </div>
 
           {/* Minimal Percentage Label */}
           <span className="font-mono text-[9px] text-zinc-500 tracking-wider">
-            {Math.round(scrollProgress * 100)}%
+            {scrollPercent}%
           </span>
 
           {/* Quick return anchor button */}
           <button
             onClick={handleScrollToTop}
-            className="w-5 h-5 flex items-center justify-center border border-white/15 bg-background hover:border-primary active:scale-95 transition-all outline-none rounded-none cursor-pointer"
+            className="w-5 h-5 flex items-center justify-center border border-white/15 bg-background hover:border-primary active:scale-95 transition-colors outline-none rounded-none cursor-pointer"
             aria-label="Scroll to top"
             title="Scroll to Top"
           >
