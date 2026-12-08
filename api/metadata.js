@@ -38,6 +38,21 @@ export default function handler(req, res) {
       description = 'TeachBack is an AI-powered learning app built around the Feynman Technique. Explain concepts aloud, receive clarity feedback, and review with spaced repetition.';
       ogImage = `${baseUrl}/og-teachback.png`;
       url = `${baseUrl}/teachback`;
+    } else if (urlPath.includes('/wellume/privacy')) {
+      title = 'wellume — Privacy Policy';
+      description = 'Privacy Policy for wellume by Varp Labs, including selfie skin analysis, environmental location sync, and account deletion instructions.';
+      ogImage = `${baseUrl}/og-wellume.png`;
+      url = `${baseUrl}/wellume/privacy`;
+    } else if (urlPath.includes('/wellume/terms')) {
+      title = 'wellume — Terms & Conditions';
+      description = 'Terms and Conditions governing use of the wellume climate-adaptive skincare app by Varp Labs.';
+      ogImage = `${baseUrl}/og-wellume.png`;
+      url = `${baseUrl}/wellume/terms`;
+    } else if (urlPath.includes('/wellume')) {
+      title = 'wellume';
+      description = 'wellume pairs guided computer-vision selfie analysis with live local humidity, AQI, UV index, and temperature to build daily routines around the products on your shelf.';
+      ogImage = `${baseUrl}/og-wellume.png`;
+      url = `${baseUrl}/wellume`;
     }
 
     // Replace default index.html tags with page-specific ones for SEO crawlers
@@ -53,6 +68,14 @@ export default function handler(req, res) {
       .replace(/<meta name="twitter:description" content=".*?"/g, `<meta name="twitter:description" content="${description}"`)
       .replace(/<meta name="twitter:image" content=".*?"/g, `<meta name="twitter:image" content="${ogImage}"`)
       .replace(/<meta name="twitter:url" content=".*?"/g, `<meta name="twitter:url" content="${url}"`);
+
+    if (urlPath.includes('/wellume')) {
+      html = html
+        .replace(/id="favicon" rel="icon" type="image\/x-icon" href=".*?"/, 'id="favicon" rel="icon" type="image/png" href="/wellume-favicon.png"')
+        .replace(/id="favicon-32" rel="icon" type="image\/png" sizes="32x32" href=".*?"/, 'id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="/wellume-favicon-32.png"')
+        .replace(/id="favicon-16" rel="icon" type="image\/png" sizes="16x16" href=".*?"/, 'id="favicon-16" rel="icon" type="image/png" sizes="16x16" href="/wellume-favicon-16.png"')
+        .replace(/id="apple-touch" rel="apple-touch-icon" href=".*?"/, 'id="apple-touch" rel="apple-touch-icon" href="/wellume-apple-touch.png"');
+    }
 
     res.setHeader('Content-Type', 'text/html');
     return res.status(200).send(html);

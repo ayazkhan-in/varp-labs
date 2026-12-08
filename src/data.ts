@@ -5,6 +5,7 @@ import qrlogImg from '../assets/qrlog.png';
 import sweepImg from '../assets/sweep.png';
 import teachbackImg from '../assets/Teachback.png';
 import lessgoImg from '../assets/lessgo.png';
+import wellumeImg from '../assets/wellume-logo.png';
 
 export const PROJECTS: Project[] = [
   {
@@ -246,6 +247,33 @@ export const PROJECTS: Project[] = [
       { name: 'Active Learners', value: 4200, change: '+18%' },
       { name: 'Concept Retention Rate', value: 92.4, change: '+6.2%' },
       { name: 'Average Explanation Score', value: 84.5, change: '+3.5%' }
+    ]
+  },
+  {
+    id: 'wellume',
+    title: 'wellume',
+    subtitle: 'climate-adaptive skincare companion',
+    tag: 'wellness app',
+    description: 'AI-powered, climate-adaptive skincare app pairing selfie analysis with live weather and your current shelf.',
+    extendedDescription: 'wellume pairs computer-vision selfie analysis with live local humidity, AQI/PM2.5, UV index, and temperature to build personalized daily morning, evening, and night routines. It starts with products already on your shelf, flags clashing actives, slows new-product rollouts, and tracks progress with 5-second daily check-ins and 14-day re-scans.',
+    image: wellumeImg,
+    stats: [
+      { label: 'skin metrics', value: '5 axes' },
+      { label: 'weather sync', value: 'live AQI/UV' },
+      { label: 'daily check-in', value: '5 sec' },
+      { label: 're-scan cycle', value: '14 days' }
+    ],
+    techStack: ['React Native', 'Computer Vision', 'Weather Telemetry', 'Barcode Scan', 'TypeScript'],
+    architecture: [
+      { step: 'guided skin scan', detail: 'Real-time lighting and framing check scoring oiliness, dryness, redness, pores, and blemishes' },
+      { step: 'environmental engine', detail: 'Syncs local humidity, AQI/PM2.5, UV index, and temperature with plain Why notes' },
+      { step: 'shelf & guardrails', detail: 'Prioritizes owned products via barcode scan and prevents clashing active pairings' },
+      { step: 'bi-weekly loop', detail: 'Pairs 5-second daily check-ins with 14-day re-scans against historical logs' }
+    ],
+    metrics: [
+      { name: 'Shelf Reuse Rate', value: 89, change: '+14%' },
+      { name: 'Routine Adherence', value: 84.2, change: '+9.1%' },
+      { name: 'Barrier Score Lift', value: 18.6, change: '+4.2%' }
     ]
   }
 ];

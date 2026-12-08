@@ -17,7 +17,17 @@ export default function ProjectsGallery({ projects, onProjectClick, viewMode = '
           return (
             <motion.a
               key={project.id}
-              href={project.id === 'sweep' ? '/sweep' : project.id === 'qrlog' ? '/qrlog' : project.id === 'teachback' ? '/teachback' : '#'}
+              href={
+                project.id === 'sweep'
+                  ? '/sweep'
+                  : project.id === 'qrlog'
+                    ? '/qrlog'
+                    : project.id === 'teachback'
+                      ? '/teachback'
+                      : project.id === 'wellume'
+                        ? '/wellume'
+                        : '#'
+              }
               onClick={(e) => {
                 e.preventDefault();
                 onProjectClick(project);
@@ -108,20 +118,40 @@ export default function ProjectsGallery({ projects, onProjectClick, viewMode = '
           // Serin (tall standard)
           cardClasses = 'sm:col-span-1 md:col-span-1 h-[220px] sm:h-[300px] md:h-[380px]';
           showStats = true;
+        } else if (index === 3) {
+          // Sweep (wide)
+          cardClasses = 'sm:col-span-2 md:col-span-2 h-[220px] sm:h-[260px] md:h-[260px]';
+          isWide = true;
+          showStats = true;
         } else if (index === 5) {
           // Teachback (wide)
+          cardClasses = 'sm:col-span-2 md:col-span-2 h-[220px] sm:h-[280px] md:h-[300px]';
+          isWide = true;
+          showStats = true;
+        } else if (index === 6) {
+          // Wellume (featured wide)
           cardClasses = 'sm:col-span-2 md:col-span-2 h-[220px] sm:h-[280px] md:h-[320px]';
           isWide = true;
           showStats = true;
         } else {
-          // QRLog (index 2), Sweep (index 3), Lessgo (index 4)
+          // QRLog (index 2), Lessgo (index 4)
           cardClasses = 'sm:col-span-1 md:col-span-1 h-[220px] sm:h-[220px] md:h-[260px]';
         }
 
         return (
           <motion.a
             key={project.id}
-            href={project.id === 'sweep' ? '/sweep' : project.id === 'qrlog' ? '/qrlog' : project.id === 'teachback' ? '/teachback' : '#'}
+            href={
+              project.id === 'sweep'
+                ? '/sweep'
+                : project.id === 'qrlog'
+                  ? '/qrlog'
+                  : project.id === 'teachback'
+                    ? '/teachback'
+                    : project.id === 'wellume'
+                      ? '/wellume'
+                      : '#'
+            }
             onClick={(e) => {
               e.preventDefault();
               onProjectClick(project);

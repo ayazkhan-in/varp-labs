@@ -1,0 +1,413 @@
+/* Scoped design system for /wellume — standalone climate-adaptive skincare landing page */
+
+.wellume-page {
+  --wl-bg: #F7F7F6;
+  --wl-surface: #ECECE9;
+  --wl-surface-deep: #E1E1DC;
+  --wl-ink: #151414;
+  --wl-muted: #524D4B;
+  --wl-accent: #C81453;
+  --wl-accent-strong: #A81449;
+  --wl-accent-ink: #FFFFFF;
+  --wl-field-berry: #A81449;
+  --wl-field-berry-ink: #FFFFFF;
+  --wl-field-obsidian: #151414;
+  --wl-field-obsidian-ink: #F7F7F6;
+
+  --wl-font-display: "Boska", Georgia, serif;
+  --wl-font-text: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --wl-step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --wl-step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --wl-step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.5625rem);
+  --wl-step-head: clamp(2.125rem, 1.35rem + 3.1vw, 3.75rem);
+  --wl-step-display: clamp(2.35rem, 1.25rem + 5.3vw, 5.75rem);
+
+  --wl-margin: clamp(1.5rem, 4.5vw, 4.5rem);
+  --wl-gutter: clamp(1rem, 2vw, 2rem);
+
+  --wl-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --wl-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --wl-ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --wl-ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+
+  background-color: var(--wl-bg);
+  color: var(--wl-ink);
+  font-family: var(--wl-font-text);
+  font-size: var(--wl-step-body);
+  line-height: 1.55;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+.wellume-page ::selection {
+  background: var(--wl-accent);
+  color: var(--wl-accent-ink);
+}
+
+.wl-wrap {
+  padding-inline: var(--wl-margin);
+  max-width: 1760px;
+  margin-inline: auto;
+}
+
+.wl-display {
+  font-family: var(--wl-font-display);
+  font-size: var(--wl-step-display);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  font-kerning: normal;
+  hyphens: none;
+  margin: 0;
+}
+
+.wl-head {
+  font-family: var(--wl-font-display);
+  font-size: var(--wl-step-head);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-kerning: normal;
+  hyphens: none;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.wl-lead {
+  font-family: var(--wl-font-text);
+  font-size: var(--wl-step-lead);
+  line-height: 1.38;
+  text-wrap: pretty;
+  margin: 0;
+}
+
+.wl-lead-display {
+  font-family: var(--wl-font-display);
+  font-size: var(--wl-step-lead);
+  font-weight: 400;
+  line-height: 1.18;
+  margin: 0;
+}
+
+.wl-body {
+  font-family: var(--wl-font-text);
+  font-size: var(--wl-step-body);
+  line-height: 1.58;
+  max-width: 58ch;
+  text-wrap: pretty;
+  margin: 0;
+}
+
+.wl-small {
+  font-family: var(--wl-font-text);
+  font-size: var(--wl-step-small);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.wl-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Inline photograph slot inside hero sentence */
+.wl-inline-frame {
+  position: relative;
+  display: inline-block;
+  width: 1.55em;
+  height: 0.8em;
+  vertical-align: -0.05em;
+  margin-right: 0.24em;
+  overflow: clip;
+  border-radius: 999px;
+  background-color: var(--wl-surface);
+  cursor: pointer;
+  transform: translateZ(0);
+}
+
+.wl-inline-frame img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform, opacity;
+}
+
+/* Action pills & links */
+.wl-btn-primary,
+.wl-btn-dark,
+.wl-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 1.55rem;
+  border-radius: 999px;
+  font-family: var(--wl-font-text);
+  font-size: var(--wl-step-small);
+  font-weight: 600;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform 140ms var(--wl-ease-out), background-color 180ms ease;
+}
+
+.wl-btn-primary {
+  background-color: var(--wl-accent);
+  color: var(--wl-accent-ink);
+}
+
+.wl-btn-dark {
+  background-color: var(--wl-ink);
+  color: var(--wl-bg);
+}
+
+.wl-btn-light {
+  background-color: var(--wl-bg);
+  color: var(--wl-ink);
+}
+
+.wl-btn-primary:active,
+.wl-btn-dark:active,
+.wl-btn-light:active {
+  transform: scale(0.97);
+}
+
+.wl-btn-primary:focus-visible,
+.wl-btn-dark:focus-visible,
+.wl-btn-light:focus-visible,
+.wl-link:focus-visible,
+.wl-climate-btn:focus-visible {
+  outline: 2px solid var(--wl-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wl-btn-primary:hover {
+    background-color: var(--wl-accent-strong);
+  }
+  .wl-btn-dark:hover {
+    background-color: #2B2828;
+  }
+  .wl-btn-light:hover {
+    background-color: var(--wl-surface);
+  }
+}
+
+.wl-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(21, 20, 20, 0.28);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 0.07em;
+  transition: text-decoration-color 180ms ease, opacity 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wl-link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Climate selector controls */
+.wl-climate-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  border: 0;
+  background-color: var(--wl-surface);
+  color: var(--wl-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, transform 140ms var(--wl-ease-out);
+}
+
+.wl-climate-btn[aria-pressed="true"] {
+  background-color: var(--wl-ink);
+  color: var(--wl-bg);
+}
+
+.wl-climate-btn:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wl-climate-btn[aria-pressed="false"]:hover {
+    background-color: var(--wl-surface-deep);
+  }
+}
+
+/* Motion layer: shutter signature move, hero line mask, once-only section entrances */
+.wl-lines .wl-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.wl-lines .wl-line-inner {
+  display: block;
+}
+
+.wl-shutter {
+  overflow: clip;
+  background-color: var(--wl-surface);
+}
+
+.wl-shutter img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wl-js .wl-lines .wl-line-inner {
+    transform: translateY(104%);
+    animation: wl-line-up 850ms var(--wl-ease-expo) forwards;
+    animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+  }
+
+  .wl-js .wl-hero-load {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: wl-load-rise 600ms var(--wl-ease-out) forwards;
+    animation-delay: var(--d, 320ms);
+  }
+
+  .wl-js .wl-shutter {
+    clip-path: inset(0 0 100% 0);
+    animation: wl-shutter-open 1050ms var(--wl-ease-in-out) 140ms forwards;
+  }
+
+  .wl-js .wl-shutter img {
+    transform: scale(1.1);
+    animation: wl-shutter-settle 1350ms var(--wl-ease-soft) 140ms forwards;
+  }
+}
+
+@keyframes wl-line-up {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes wl-load-rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wl-shutter-open {
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes wl-shutter-settle {
+  to {
+    transform: none;
+  }
+}
+
+/* Live App Interface Fragment ([data-ui]) — faithfully reflects wellume's mobile UI */
+[data-ui="wellume-today"] {
+  background-color: #F7F7F6;
+  color: #151414;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(21, 20, 20, 0.08);
+  font-family: var(--wl-font-text);
+}
+
+[data-ui="wellume-today"] .wl-app-header {
+  background-color: #D11556;
+  color: #FFFFFF;
+  padding: 20px 20px 22px;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+[data-ui="wellume-today"] .wl-app-telemetry {
+  background-color: rgba(110, 6, 42, 0.44);
+  border-radius: 999px;
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-ui="wellume-today"] .wl-app-list {
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  padding: 6px 14px;
+  border: 1px solid rgba(21, 20, 20, 0.06);
+}
+
+[data-ui="wellume-today"] .wl-app-step {
+  padding: 12px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(21, 20, 20, 0.06);
+}
+
+[data-ui="wellume-today"] .wl-app-step:last-child {
+  border-bottom: 0;
+}
+
+[data-ui="wellume-today"] .wl-app-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: #ECECE9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #151414;
+}
+
+[data-ui="wellume-today"] .wl-why-chip {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+[data-ui="wellume-today"] .wl-why-cool {
+  background-color: #EAEFF6;
+  color: #243B55;
+}
+
+[data-ui="wellume-today"] .wl-why-rose {
+  background-color: #FCEAF1;
+  color: #A81449;
+}
+
+[data-ui="wellume-today"] .wl-why-shelf {
+  background-color: #ECECE9;
+  color: #413E3C;
+}
+
+[data-ui="wellume-guardrails"] {
+  background-color: #201E1E;
+  color: #F7F7F6;
+  border-radius: 24px;
+  padding: 24px;
+  border: 1px solid rgba(247, 247, 246, 0.1);
+}

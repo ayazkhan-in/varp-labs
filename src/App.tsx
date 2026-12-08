@@ -1,8 +1,8 @@
-import { useState, useTransition, useEffect, Suspense, lazy, useCallback, useMemo } from 'react';
+import { useState, useEffect, Suspense, lazy, useCallback, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Analytics } from '@vercel/analytics/react';
-import { Terminal, Activity, ArrowUpRight, ArrowRight, ShieldCheck, Mail, GitBranch, Linkedin, Github, LayoutGrid, List } from 'lucide-react';
+import { Terminal, ArrowRight, Linkedin, Github, LayoutGrid, List } from 'lucide-react';
 import { PROJECTS } from './data';
 import { Project } from './types';
 import logomark from '../assets/logomark.svg';
@@ -21,14 +21,14 @@ import { FloatingPaths } from './components/BackgroundPaths';
 const SweepLandingPage = lazy(() => import('./pages/SweepLandingPage'));
 const QRLogLandingPage = lazy(() => import('./pages/QRLogLandingPage'));
 const TeachbackLandingPage = lazy(() => import('./pages/TeachbackLandingPage'));
+const WellumeLandingPage = lazy(() => import('./pages/WellumeLandingPage'));
+const WellumeLegalPage = lazy(() => import('./pages/WellumeLegalPage'));
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeTab, setActiveTab] = useState<'work' | 'services' | 'contact'>('work');
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-  
-  const [, startTransition] = useTransition();
   const [showShader, setShowShader] = useState(true);
 
   useEffect(() => {
@@ -60,6 +60,21 @@ export default function App() {
       description = 'TeachBack is an AI-powered learning app built around the Feynman Technique. Explain concepts aloud, receive clarity feedback, and review with spaced repetition.';
       ogImage = '/og-teachback.png';
       url = 'https://varplabs.com/teachback';
+    } else if (currentPath === '/wellume') {
+      title = 'wellume';
+      description = 'wellume pairs guided computer-vision selfie analysis with live local humidity, AQI, UV index, and temperature to build daily routines around the products on your shelf.';
+      ogImage = '/og-wellume.png';
+      url = 'https://varplabs.com/wellume';
+    } else if (currentPath === '/wellume/privacy' || currentPath === '/wellume/privacy-policy') {
+      title = 'wellume — Privacy Policy';
+      description = 'Privacy Policy for wellume by Varp Labs, including selfie skin analysis, environmental location sync, and account deletion instructions.';
+      ogImage = '/og-wellume.png';
+      url = 'https://varplabs.com/wellume/privacy';
+    } else if (currentPath === '/wellume/terms' || currentPath === '/wellume/terms-and-conditions') {
+      title = 'wellume — Terms & Conditions';
+      description = 'Terms and Conditions governing use of the wellume climate-adaptive skincare app by Varp Labs.';
+      ogImage = '/og-wellume.png';
+      url = 'https://varplabs.com/wellume/terms';
     }
 
     document.title = title;
@@ -85,6 +100,30 @@ export default function App() {
     if (canonicalEl) {
       canonicalEl.setAttribute('href', url);
     }
+
+    const fav = document.getElementById('favicon') as HTMLLinkElement | null;
+    const fav32 = document.getElementById('favicon-32') as HTMLLinkElement | null;
+    const fav16 = document.getElementById('favicon-16') as HTMLLinkElement | null;
+    const appleTouch = document.getElementById('apple-touch') as HTMLLinkElement | null;
+    if (currentPath.startsWith('/wellume')) {
+      if (fav) {
+        fav.type = 'image/png';
+        fav.href = '/wellume-favicon.png';
+      }
+      if (fav32) fav32.href = '/wellume-favicon-32.png';
+      if (fav16) fav16.href = '/wellume-favicon-16.png';
+      if (appleTouch) appleTouch.href = '/wellume-apple-touch.png';
+    } else {
+      const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const mode = isDark ? 'favicon-w' : 'favicon-b';
+      if (fav) {
+        fav.type = 'image/x-icon';
+        fav.href = `/${mode}/favicon.ico`;
+      }
+      if (fav32) fav32.href = `/${mode}/favicon-32x32.png`;
+      if (fav16) fav16.href = `/${mode}/favicon-16x16.png`;
+      if (appleTouch) appleTouch.href = `/${mode}/apple-touch-icon.png`;
+    }
   }, [currentPath]);
 
   const navigate = useCallback((path: string) => {
@@ -100,6 +139,8 @@ export default function App() {
       navigate('/qrlog');
     } else if (project.id === 'teachback') {
       navigate('/teachback');
+    } else if (project.id === 'wellume') {
+      navigate('/wellume');
     } else {
       setSelectedProject(project);
     }
@@ -121,7 +162,7 @@ export default function App() {
   const visibleProjects = useMemo(() => PROJECTS.slice(3), []);
 
   return (
-    <div className={`relative min-h-screen bg-background text-on-surface font-sans selection:bg-primary selection:text-on-primary ${currentPath !== '/sweep' && currentPath !== '/qrlog' && currentPath !== '/qr-log' && currentPath !== '/teachback' ? 'custom-cursor-active' : ''}`}>
+    <div className={`relative min-h-screen bg-background text-on-surface font-sans selection:bg-primary selection:text-on-primary ${!currentPath.startsWith('/sweep') && !currentPath.startsWith('/qrlog') && !currentPath.startsWith('/qr-log') && !currentPath.startsWith('/teachback') && !currentPath.startsWith('/wellume') ? 'custom-cursor-active' : ''}`}>
       <SpeedInsights />
       <Analytics />
 
@@ -136,6 +177,18 @@ export default function App() {
       ) : currentPath === '/teachback' ? (
         <Suspense fallback={<div className="min-h-screen bg-background flex items-center justify-center"><div className="text-secondary">Loading...</div></div>}>
           <TeachbackLandingPage onBackHome={() => navigate('/')} />
+        </Suspense>
+      ) : currentPath === '/wellume' ? (
+        <Suspense fallback={<div className="min-h-screen bg-[#F7F7F6] flex items-center justify-center"><div className="text-[#524D4B]">Loading wellume...</div></div>}>
+          <WellumeLandingPage onNavigate={navigate} />
+        </Suspense>
+      ) : currentPath === '/wellume/privacy' || currentPath === '/wellume/privacy-policy' ? (
+        <Suspense fallback={<div className="min-h-screen bg-[#F7F7F6] flex items-center justify-center"><div className="text-[#524D4B]">Loading...</div></div>}>
+          <WellumeLegalPage mode="privacy" onNavigate={navigate} />
+        </Suspense>
+      ) : currentPath === '/wellume/terms' || currentPath === '/wellume/terms-and-conditions' ? (
+        <Suspense fallback={<div className="min-h-screen bg-[#F7F7F6] flex items-center justify-center"><div className="text-[#524D4B]">Loading...</div></div>}>
+          <WellumeLegalPage mode="terms" onNavigate={navigate} />
         </Suspense>
       ) : (
         <>
