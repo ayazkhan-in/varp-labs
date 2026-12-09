@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import flowLogoBlack from '../../assets/flow/flow-logo-black.png';
 import flowLogoWhite from '../../assets/flow/flow-logo-white.png';
 import wallpaperLight from '../../assets/flow/wallpaper-light.jpg';
@@ -211,7 +211,12 @@ const HeroArchedBackdrop = memo(function HeroArchedBackdrop() {
   const [archTick, setArchTick] = useState<number>(0);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia('(max-width: 640px)').matches
+    ) {
+      return;
+    }
     let inView = true;
     const node = backdropRef.current;
     const io =
@@ -326,6 +331,20 @@ export default function FlowLandingPage({ onBackHome }: FlowLandingPageProps) {
 
   const [captureSplit, setCaptureSplit] = useState<number>(52);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [mobileDownloadPrompt, setMobileDownloadPrompt] = useState<{
+    url: string;
+    filename: string;
+    label: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!mobileDownloadPrompt) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileDownloadPrompt(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileDownloadPrompt]);
 
   useEffect(() => {
     const root = pageRef.current;
@@ -374,13 +393,16 @@ export default function FlowLandingPage({ onBackHome }: FlowLandingPageProps) {
       }
     });
 
+    const isPhone = window.matchMedia('(max-width: 640px)').matches;
     let rafId = 0;
     const onScroll = () => {
       if (rafId) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = 0;
-        const p = Math.min(1, Math.max(0, window.scrollY / 820));
-        root.style.setProperty('--fl-hero-scroll', p.toFixed(4));
+        if (!isPhone) {
+          const p = Math.min(1, Math.max(0, window.scrollY / 820));
+          root.style.setProperty('--fl-hero-scroll', p.toFixed(4));
+        }
         revealVisibleNow();
       });
     };
@@ -469,6 +491,18 @@ export default function FlowLandingPage({ onBackHome }: FlowLandingPageProps) {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleDownloadClick = (
+    e: MouseEvent<HTMLAnchorElement>,
+    url: string,
+    filename: string,
+    label: string
+  ) => {
+    if (window.matchMedia('(max-width: 640px)').matches) {
+      e.preventDefault();
+      setMobileDownloadPrompt({ url, filename, label });
+    }
+  };
+
   return (
     <div ref={pageRef} className="flow-page">
       {/* SECTION 1: HERO */}
@@ -505,6 +539,14 @@ export default function FlowLandingPage({ onBackHome }: FlowLandingPageProps) {
             <a
               href={DIRECT_INSTALLER_URL}
               download="Flow.Setup.1.0.0.exe"
+              onClick={(e) =>
+                handleDownloadClick(
+                  e,
+                  DIRECT_INSTALLER_URL,
+                  'Flow.Setup.1.0.0.exe',
+                  'Flow Installer (.exe)'
+                )
+              }
               className="fl-btn fl-btn-blue"
             >
               <WindowsIcon />
@@ -529,6 +571,14 @@ export default function FlowLandingPage({ onBackHome }: FlowLandingPageProps) {
             <a
               href={DIRECT_INSTALLER_URL}
               download="Flow.Setup.1.0.0.exe"
+              onClick={(e) =>
+                handleDownloadClick(
+                  e,
+                  DIRECT_INSTALLER_URL,
+                  'Flow.Setup.1.0.0.exe',
+                  'Flow Installer (.exe)'
+                )
+              }
               className="fl-btn fl-btn-white"
             >
               <WindowsIcon />
@@ -1251,6 +1301,14 @@ export default function FlowLandingPage({ onBackHome }: FlowLandingPageProps) {
             <a
               href={DIRECT_INSTALLER_URL}
               download="Flow.Setup.1.0.0.exe"
+              onClick={(e) =>
+                handleDownloadClick(
+                  e,
+                  DIRECT_INSTALLER_URL,
+                  'Flow.Setup.1.0.0.exe',
+                  'Flow Installer (.exe)'
+                )
+              }
               className="fl-btn fl-btn-white"
             >
               <WindowsIcon />
@@ -1259,6 +1317,14 @@ export default function FlowLandingPage({ onBackHome }: FlowLandingPageProps) {
             <a
               href={PORTABLE_EXE_URL}
               download="Flow.1.0.0.exe"
+              onClick={(e) =>
+                handleDownloadClick(
+                  e,
+                  PORTABLE_EXE_URL,
+                  'Flow.1.0.0.exe',
+                  'Portable Executable (.exe)'
+                )
+              }
               className="fl-btn fl-btn-glass"
             >
               Portable (.exe)
@@ -1296,6 +1362,51 @@ export default function FlowLandingPage({ onBackHome }: FlowLandingPageProps) {
           <span className="fl-footer-right">Windows 10 &amp; 11 · MIT License</span>
         </div>
       </footer>
+
+      {mobileDownloadPrompt && (
+        <div
+          className="fl-mobile-win-backdrop"
+          role="presentation"
+          onClick={() => setMobileDownloadPrompt(null)}
+        >
+          <div
+            className="fl-mobile-win-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="fl-win-prompt-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="fl-mobile-win-badge">
+              <WindowsIcon />
+              <span>Windows 10 &amp; 11 Desktop App</span>
+            </div>
+            <h2 id="fl-win-prompt-title" className="fl-mobile-win-title">
+              Flow works on Windows PCs
+            </h2>
+            <p className="fl-mobile-win-copy">
+              Open <strong>varplabs.com/flow</strong> on your Windows computer to install and run the teleprompter, or download the {mobileDownloadPrompt.label} file to your phone now.
+            </p>
+            <div className="fl-mobile-win-actions">
+              <a
+                href={mobileDownloadPrompt.url}
+                download={mobileDownloadPrompt.filename}
+                onClick={() => setMobileDownloadPrompt(null)}
+                className="fl-btn fl-btn-blue"
+              >
+                <WindowsIcon />
+                Download anyway
+              </a>
+              <button
+                type="button"
+                onClick={() => setMobileDownloadPrompt(null)}
+                className="fl-btn fl-mobile-win-cancel"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
