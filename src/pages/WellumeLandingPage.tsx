@@ -408,19 +408,14 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
   const heroRevealed = splashPhase === 'morphing' || splashPhase === 'done';
 
   const heroRef = useRef<HTMLElement | null>(null);
-  const graphRef = useRef<HTMLDivElement | null>(null);
+  const graphRef = useRef<HTMLElement | null>(null);
   const routineRef = useRef<HTMLElement | null>(null);
   const portraitRef = useRef<HTMLDivElement | null>(null);
   const shelfRef = useRef<HTMLDivElement | null>(null);
   const loopRef = useRef<HTMLElement | null>(null);
 
-  const isGraphInView = useInView(graphRef, { once: true, amount: 0.25 });
-  const [hasScrolledForGraph, setHasScrolledForGraph] = useState(() =>
-    typeof window !== 'undefined' ? window.scrollY >= 32 : false,
-  );
-  const graphActive = Boolean(
-    shouldReduceMotion || (heroRevealed && isGraphInView && hasScrolledForGraph),
-  );
+  const isGraphInView = useInView(graphRef, { once: true, amount: 0.2 });
+  const graphActive = Boolean(shouldReduceMotion || (heroRevealed && isGraphInView));
 
   const smoothConfig = { stiffness: 110, damping: 24, mass: 0.35 };
 
@@ -431,8 +426,8 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
   const heroProgress = useSpring(heroRaw, smoothConfig);
   const heroCopyY = useTransform(heroProgress, [0, 1], [0, -48]);
   const heroCopyOpacity = useTransform(heroProgress, [0, 0.85], [1, 0.2]);
-  const heroImageY = useTransform(heroProgress, [0, 1], [0, 88]);
-  const heroImageScale = useTransform(heroProgress, [0, 1], [1, 1.13]);
+  const heroImageY = useTransform(heroProgress, [0, 1], ['-4%', '5%']);
+  const heroImageScale = useTransform(heroProgress, [0, 1], [1.14, 1.22]);
 
   const { scrollYProgress: routineRaw } = useScroll({
     target: routineRef,
@@ -446,24 +441,24 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
     offset: ['start end', 'end start'],
   });
   const portraitProgress = useSpring(portraitRaw, smoothConfig);
-  const portraitY = useTransform(portraitProgress, [0, 1], [-50, 50]);
-  const portraitScale = useTransform(portraitProgress, [0, 1], [1.14, 1.02]);
+  const portraitY = useTransform(portraitProgress, [0, 1], ['-5%', '5%']);
+  const portraitScale = useTransform(portraitProgress, [0, 1], [1.18, 1.12]);
 
   const { scrollYProgress: shelfRaw } = useScroll({
     target: shelfRef,
     offset: ['start end', 'end start'],
   });
   const shelfProgress = useSpring(shelfRaw, smoothConfig);
-  const shelfY = useTransform(shelfProgress, [0, 1], [-44, 44]);
-  const shelfScale = useTransform(shelfProgress, [0, 1], [1.12, 1.0]);
+  const shelfY = useTransform(shelfProgress, [0, 1], ['-5%', '5%']);
+  const shelfScale = useTransform(shelfProgress, [0, 1], [1.18, 1.12]);
 
   const { scrollYProgress: loopRaw } = useScroll({
     target: loopRef,
     offset: ['start end', 'end start'],
   });
   const loopProgress = useSpring(loopRaw, smoothConfig);
-  const loopImageScale = useTransform(loopProgress, [0, 1], [1.18, 1.0]);
-  const loopImageY = useTransform(loopProgress, [0, 1], [-28, 28]);
+  const loopImageScale = useTransform(loopProgress, [0, 1], [1.18, 1.1]);
+  const loopImageY = useTransform(loopProgress, [0, 1], ['-4%', '4%']);
 
   const activeScenario =
     CLIMATE_SCENARIOS.find((s) => s.id === selectedClimate) || CLIMATE_SCENARIOS[0];
@@ -536,17 +531,6 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
       return () => window.clearTimeout(timer);
     }
   }, [splashPhase]);
-
-  useEffect(() => {
-    if (shouldReduceMotion || hasScrolledForGraph) return;
-    const onScroll = () => {
-      if (window.scrollY >= 32) {
-        setHasScrolledForGraph(true);
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [shouldReduceMotion, hasScrolledForGraph]);
 
   useEffect(() => {
     if (shouldReduceMotion || !pillDocked) return;
@@ -850,7 +834,7 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
                 </div>
 
                 <div
-                  className="lg:col-span-6 flex items-start lg:justify-end wl-hero-load"
+                  className="lg:col-span-6 w-full wl-hero-load"
                   style={{ '--d': '220ms' } as React.CSSProperties}
                 >
                   <StoreComingSoonRow badgeVariant="muted" align="end" />
@@ -858,7 +842,10 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
               </div>
             </motion.div>
 
-            <figure className="relative wl-shutter w-full aspect-[16/10] sm:aspect-[16/8] md:aspect-[16/7] rounded-2xl md:rounded-3xl mt-2 sm:mt-4">
+            <figure
+              ref={graphRef}
+              className="relative wl-shutter w-full aspect-[16/10] sm:aspect-[16/8] md:aspect-[16/7] rounded-2xl md:rounded-3xl mt-2 sm:mt-4"
+            >
               <motion.div
                 style={disableParallax ? undefined : { y: heroImageY, scale: heroImageScale }}
                 className="w-full h-full"
@@ -874,12 +861,11 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
               </motion.div>
 
               <div
-                className="pointer-events-none absolute inset-0 bg-[#151414]/30"
+                className="pointer-events-none absolute inset-0 bg-[#151414]/15"
                 aria-hidden="true"
               />
 
               <motion.div
-                ref={graphRef}
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
                 animate={
                   heroRevealed || shouldReduceMotion
@@ -973,7 +959,10 @@ export default function WellumeLandingPage({ onNavigate }: WellumeLandingPagePro
                     />
                   </svg>
 
-                  <p className="text-[15px] sm:text-[18px] font-semibold text-white leading-snug text-center m-0">
+                  <p
+                    style={{ fontFamily: 'var(--wl-font-display)', textWrap: 'balance' }}
+                    className="text-[22px] sm:text-[30px] leading-[1.14] tracking-[-0.02em] font-normal text-white text-center m-0"
+                  >
                     Calmer, clearer skin as routines adapt daily
                   </p>
                 </div>

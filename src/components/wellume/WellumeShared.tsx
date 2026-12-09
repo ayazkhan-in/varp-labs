@@ -68,7 +68,11 @@ export function StoreComingSoonRow({
   playStoreLabel = 'Google Play',
 }: StoreComingSoonRowProps) {
   return (
-    <div className={`flex ${align === 'end' ? 'lg:justify-end' : ''}`}>
+    <div
+      className={`w-full flex justify-center ${
+        align === 'end' ? 'lg:justify-end' : 'lg:justify-start'
+      }`}
+    >
       <div className="flex flex-col items-center gap-2.5">
         <span className={`wl-small font-medium ${noteClassName}`}>Launching soon on</span>
         <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
