@@ -21,12 +21,3 @@ export interface Service {
   defaultStack: string[];
   capabilities: string[];
 }
-
-export interface InquiryConfig {
-  serviceId: string;
-  techStack: string[];
-  durationMonths: number;
-  hasDesignSpecs: boolean;
-  scaleLevel: 'startup' | 'enterprise' | 'global';
-  estimatedBudget: number;
-}

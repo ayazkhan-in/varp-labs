@@ -8,8 +8,6 @@ import { Project } from './types';
 import logomark from '../assets/logomark.svg';
 import CustomCursor from './components/CustomCursor';
 import GlowBackground from './components/GlowBackground';
-import GlassModal from './components/GlassModal';
-import CaseStudyViewer from './components/CaseStudyViewer';
 import ServicesPanel from './components/ServicesPanel';
 import ScrambleText from './components/ScrambleText';
 import { ShaderAnimation } from './components/ShaderAnimation';
@@ -17,9 +15,10 @@ import ScrollIndicator from './components/ScrollIndicator';
 import ProjectsGallery from './components/ProjectsGallery';
 import { FloatingPaths } from './components/BackgroundPaths';
 
-import WellumeLandingPage from './pages/WellumeLandingPage';
-
-// Lazy load secondary landing/legal pages for code splitting
+// Lazy load secondary landing/legal pages & modal viewers for smaller initial bundles
+const WellumeLandingPage = lazy(() => import('./pages/WellumeLandingPage'));
+const CaseStudyViewer = lazy(() => import('./components/CaseStudyViewer'));
+const GlassModal = lazy(() => import('./components/GlassModal'));
 const SweepLandingPage = lazy(() => import('./pages/SweepLandingPage'));
 const QRLogLandingPage = lazy(() => import('./pages/QRLogLandingPage'));
 const TeachbackLandingPage = lazy(() => import('./pages/TeachbackLandingPage'));
@@ -97,7 +96,7 @@ export default function App() {
     } else if (currentPath === '/flow') {
       title = 'Flow — Desktop Teleprompter';
       description = 'Flow opens a distraction-free teleprompter beside your camera—with offline voice following, manual WPM pacing, and native screen capture exclusion.';
-      ogImage = '/flow-favicon.png';
+      ogImage = '/og-flow.png';
       url = 'https://varplabs.com/flow';
     }
 
@@ -243,7 +242,9 @@ export default function App() {
           <TeachbackLandingPage onBackHome={() => navigate('/')} />
         </Suspense>
       ) : currentPath === '/wellume' ? (
-        <WellumeLandingPage onNavigate={navigate} />
+        <Suspense fallback={<div className="min-h-screen bg-[#f5f3ef]" aria-hidden="true" />}>
+          <WellumeLandingPage onNavigate={navigate} />
+        </Suspense>
       ) : currentPath === '/wellume/privacy' || currentPath === '/wellume/privacy-policy' ? (
         <Suspense fallback={<div className="min-h-screen bg-[#F7F7F6]" aria-hidden="true" />}>
           <WellumeLegalPage mode="privacy" onNavigate={navigate} />
@@ -253,7 +254,7 @@ export default function App() {
           <WellumeLegalPage mode="terms" onNavigate={navigate} />
         </Suspense>
       ) : currentPath === '/flow' ? (
-        <Suspense fallback={<div className="min-h-screen bg-[#0b4be0]" aria-hidden="true" />}>
+        <Suspense fallback={<div className="min-h-screen bg-[#0e52e0]" aria-hidden="true" />}>
           <FlowLandingPage onBackHome={() => navigate('/')} />
         </Suspense>
       ) : (
@@ -620,13 +621,17 @@ export default function App() {
       </footer>
 
           {/* Global Detailed Portfolio GlassModal */}
-          <GlassModal
-            isOpen={selectedProject !== null}
-            onClose={handleCloseProject}
-            title={selectedProject ? `Specification brief // ${selectedProject.title}` : ''}
-          >
-            {selectedProject && <CaseStudyViewer project={selectedProject} />}
-          </GlassModal>
+          {selectedProject && (
+            <Suspense fallback={null}>
+              <GlassModal
+                isOpen
+                onClose={handleCloseProject}
+                title={`Specification brief // ${selectedProject.title}`}
+              >
+                <CaseStudyViewer project={selectedProject} />
+              </GlassModal>
+            </Suspense>
+          )}
         </>
       )}
     </div>

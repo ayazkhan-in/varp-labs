@@ -56,7 +56,7 @@ export default function handler(req, res) {
     } else if (urlPath.includes('/flow')) {
       title = 'Flow — Desktop Teleprompter';
       description = 'Flow opens a distraction-free teleprompter beside your camera—with offline voice following, manual WPM pacing, and native screen capture exclusion.';
-      ogImage = `${baseUrl}/flow-favicon.png`;
+      ogImage = `${baseUrl}/og-flow.png`;
       url = `${baseUrl}/flow`;
     }
 
